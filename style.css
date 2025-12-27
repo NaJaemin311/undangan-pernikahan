@@ -1,0 +1,83 @@
+*{margin: 0;padding: 0;box-sizing: border-box;}
+body{font-family: Georgia, 'Times New Roman', serif;color: #333;}
+
+/*Mobile Only*/
+@media(min-width:768px)
+{
+    body>*{display: none;}
+    .desktop-warning{display: flex;}
+}
+.desktop-warning{
+    display: none;
+    pointer-events: none;
+    height: 100vh;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+/*Cover*/
+.cover{
+    height: 100vh;
+    background: linear-gradient(rgba(0,0,0.6),rgba(0,0,0,.6)),
+    url('https://images.unsplash.com/photo-1504198453319-5ce911bafcde');
+    background-size: cover;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    z-index: 10;
+}
+
+.cover button{
+    margin-top: 20px;
+    padding: 12px 25px;
+    border: none;
+    background: #a57c52;
+    color: white;
+    border-radius: 30px;
+    position: relative;
+    z-index: 99;
+    pointer-events: auto;
+}
+
+/*Content*/
+.hidden{display: none;}
+.section{padding: 40px 20px;text-align: center;}
+.gray{background: #f4efe9;}
+.hero{text-align: center;padding: 40px;}
+.signature{margin-top: 20px;font-style: italic;}
+footer{text-align: center;padding: 15px;background: #333;color: white}
+
+/* Countdown*/
+.countdown{
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    background: #a57c52;
+    padding: 20px;
+}
+.countdown div{
+    background: white;
+    padding: 10px;
+    border-radius: 10px;
+    width: 7-px;
+}
+.countdown span{font-size: 20px;font-weight: bold;}
+
+/*Animation*/
+.fade{opacity: 0;transform: translate(40px);transition: 1s}
+.fade.show{opacity: 1;transform: none;}
+
+/*Button*/
+.btn{
+    display: inline-block;
+    padding: 10px 20px;
+    background: #a57c52;
+    color: white;
+    border-radius: 25px;
+    text-decoration: none;
+}

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8">
+        <title>Undangan Pernikahan Ahmad & Wanda</title>
+        <meta name="viewport" content="widgt=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="style.css">
+    </head>
+
+    <body>
+        <div class="dekstop warning">
+            <p>📱Silahkan buka undangan ini melalui smartphone</p>
+        </div>
+
+    <!--Cover-->
+    <section class="cover" id="cover">
+        <p class="arabic">ِبِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيْم</p>
+        <h1>Ahmad & Wanda</h1>
+        <p>Rabu, 07 Januari 2026</p>
+        <button id="openBtn">Buka Undangan</button>
+    </section>
+        
+    <!--Audio-->
+    <audio id="music" loop>
+        <source src="audio.mp3" type="audio/mpeg">
+    </audio>
+
+    <!--Content-->
+    <div id="content" class="hidden">
+        <section class="hero fade">
+            <h2>Assalamu'alaikum Wr. Wb.</h2>
+            <p>Dengan rahmat Allah SWT, kami mengundang Anda</p>
+        </section>
+
+        <section class="countdown fade">
+            <div>
+                <span id="days">0</span>
+                <small>Hari</small>
+            </div>
+            <div>
+                <span id="hours">0</span>
+                <small>Jam</small>
+            </div>
+            <div>
+                <span id="minutes">0</span>
+                <small>Menit</small>
+            </div>
+            <div>
+                <span id="seconds">0</span>
+                <small>Detik</small>
+            </div>
+        </section>
+
+        <section class="section fade">
+            <p class="arabic">وَمِنْ اٰيٰتِهٖٓ اَنْ خَلَقَ لَكُمْ مِّنْ اَنْفُسِكُمْ اَزْوَاجًا لِّتَسْكُنُوْٓا اِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَّوَدَّةً وَّرَحْمَةًۗ اِنَّ فِيْ ذٰلِكَ لَاٰيٰتٍ لِّقَوْمٍ يَّتَفَكَّرُوْنَ</p>
+            <p class="arti">QS. Ar-Rum : 21</p>
+        </section>
+
+        <section class="section gray fade">
+            <h3>Mempelai</h3>
+            <p><strong>Ahmad</strong>
+                <br>Putra dari Bapak Abbas Affandi & Ibu Juhaenah</p>
+            <p><strong>Wanda</strong>
+                <br>Putri dari Bapak Ahmad & Ibu..</p>
+        </section>
+
+        <section class="section fade">
+            <h3>Akad Nikah</h3>
+            <p>🗓️Rabu, 07 Januari 2026</p>
+            <p>⏰10.00 WITA</p>
+            <p>📍Dusun Bulu Cindea Kec. Bungoro</p>
+        </section>
+
+         <section class="section gray fade">
+            <h3>Resepsi</h3>
+            <p>🗓️Kamis, 08 Januari 2026</p>
+            <p>⏰10.00 WITA</p>
+            <p>📍Baru-Baru Utara Kec. Pangkajene</p>
+        </section>
+
+         <section class="section fade">
+            <p>Merupakan kehormatan bagi kami atas kehadiran dan doa restu Anda</p>
+            <p class="signature">Ahmad & Wanda</p>
+        </section>
+
+        <footer>© 2026 Undangan Pernikahan Ahmad & Wanda</footer>
+    </div>
+
+    <script>
+        function openInvitation()
+        {
+            document.getElementById('cover').style.display="none";
+            document.getElementById('content').classList.remove('hidden');
+            document.getElementById('music').play();
+            document.getElementById('openBtn').addEventListener("click",openInvitation);
+        }
+
+        const target =  new Date("Januari 07, 2026 08:00:00").getTime();
+        setInterval(()=>{
+            const now = new Date().getTime();
+            const d = target - now;
+            days.innerHTML = Math.floor(d/(1000*60*60*24));
+            hours.innerHTML = Math.floor((d%(1000*60*60*24))/(1000*60*60));
+            minutes.innerHTML = Math.floor((d%(1000*60*60))/(1000*60));
+            seconds.innerHTML = Math.floor((d%(1000*60))/(1000));
+        },1000)
+
+        const faders=document.querySelectorAll(".fade");
+        window.addEventListener("scroll",()=>
+        {
+            faders.forEach(el=>
+            {
+                if(el.getBoundingClientRect().top < window.innerHeight-50){
+                    el.classList.add("show");
+                }
+            });
+        });
+    </script>
+    </body>
+    </html>
